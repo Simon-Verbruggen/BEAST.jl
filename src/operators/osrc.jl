@@ -198,7 +198,7 @@ function assemble(op::MteOsrc, X::Space, Y::Space; quadstrat=defaultquadstrat)
     H = A + L * BEAST.lu(M) * L_transpose
 
     # construct rational function and obtain its parameters
-    rational = construct(op.approximant, BEAST.lu(G) * H, op.κ_ϵ)
+    rational = construct(op.approximant, H, G, op.κ_ϵ)
     (R0, Aj, Bj, Np) = (rational.R0, rational.Aj, rational.Bj, rational.Np)
 
     # construct the auxiliary block system and extract the inverse Schur complement
@@ -233,7 +233,7 @@ function assemble(op::EtmOsrc, X::Space, Y::Space; quadstrat=defaultquadstrat)
     H = A + L * BEAST.lu(M) * L_transpose
 
     # construct rational function and obtain its parameters
-    rational = construct(op.approximant, BEAST.lu(G) * H, op.κ_ϵ)
+    rational = construct(op.approximant, H, G, op.κ_ϵ)
     (R0, Aj, Bj, Np) = (rational.R0, rational.Aj, rational.Bj, rational.Np)
 
     # construct the auxiliary block system and extract the inverse Schur complement
